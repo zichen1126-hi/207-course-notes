@@ -20,13 +20,44 @@ hide empty members
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top, which
 '  is the convention used in these notes.)
 
-abstract class Item {
+class Book {
   - title : String
   - catalogueNumber : String
   + getTitle() : String
   + getCatalogueNumber() : String
 }
 
+class DVD {
+  - title : String
+  - catalogueNumber : String
+  + getTitle() : String
+  + getCatalogueNumber() : String
+}
+
+interface Borrowable {
+  
+}
+
+class Librarian {
+  + waiveFee() : String
+  + addItem() : String
+}
+
+class Member {
+  - lateFee : int
+  + borrow(item : Borrowable) : String
+}
+
+abstract class Person {
+  - name : String
+  - age : int
+}
+
+
+Person    <|-- Librarian
+Borrowable <|.. Book 
+Person    <|-- Member
+Borrowable <|.. DVD
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
 
